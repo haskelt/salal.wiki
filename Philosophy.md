@@ -1,0 +1,5 @@
+Salal is aimed at users who are programmers (whether for work or as a hobby) but not necessarily professional web developers. If you want more power and control than you can get with a platform like WordPress, but don't want to deal with the steep learning curve of a enterprise-grade system, Salal might be for you. Basic knowledge of HTML and CSS is assumed, and configuration files need to be in JSON format, so it helps to know that as well. If you want to incorporate JavaScript into your site, or even create a back-end with Python, Salal will let you do that, but it's not required.
+
+Although it's not necessary in order to use Salal, if you are familiar with traditional programming languages like C++ or Java, then Salal will probably be more comfortable and intuitive for you. Salal is not really a web development framework; aside from a few restrictions on the directory layout, the design of your website is completely up to you. Rather, Salal extends the "function" and "library" concepts from traditional programming so that you can build even large and complex sites from many small, reusable pieces.
+
+
