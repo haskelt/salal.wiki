@@ -1,4 +1,4 @@
-Welcome to the salal wiki!
+Welcome to the Salal wiki!
 
 * [[What is Salal?]]
 * [[Prerequisites]]
