@@ -1,4 +1,4 @@
-If Salal is properly installed, you can run it from the command line like this:
+You can run Salal from the command line like this:
 
 ```
 salal <action> <build_profile>
