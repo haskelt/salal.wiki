@@ -1,3 +1,5 @@
 Welcome to the salal wiki!
 
-[[What is Salal?]]
+*[[What is Salal?]]
+*[[Prerequisites]]
+*[[Components of a Salal project]]
