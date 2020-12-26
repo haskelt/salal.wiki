@@ -31,7 +31,7 @@ what a template might look like for the `event-location` element in the example 
 </div>
 ```
 
-A template consists of regular HTML plus __variable references__ - text that is surrounded by `{{` and `}}`. The XML file indicates what templates to use and provides values for each of the variables. The variable references get replaced by the appropriate values, and the result gets written out to a new file.
+A template consists of regular HTML plus __variable references__ - text that is surrounded by `{{` and `}}`. The XML file indicates what templates to use and provides values for each of the variables. The variable references get replaced by the appropriate values, and the result gets written out to a new file. This bit of magic is handled by [Jinja](https://palletsprojects.com/p/jinja/), a template engine that is also used by other web development tools such as the very popular [Flask](https://palletsprojects.com/p/flask/).
 
 # Who is Salal intended for?
 
