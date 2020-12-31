@@ -1,4 +1,4 @@
-Salal is a tool that is similar to `make` or `maven`, but designed for building websites instead of C/C++/Java programs. Web pages are described using XML "source" files. With the help of the [Jinja template engine](https://palletsprojects.com/p/jinja/), Salal "compiles" these source files into HTML, CSS, and JavaScript that can be deployed to a web server.
+Salal is a tool that is similar to `make` or `maven`, but designed for building websites instead of C/C++/Java programs. In Salal web pages are described using XML "source" files. With the help of the [Jinja template engine](https://palletsprojects.com/p/jinja/), Salal "compiles" these source files into HTML, CSS, and JavaScript that can be deployed to a web server.
 
 In Salal, the equivalent of a function or method is a _template_. An example of a simple template is shown below:
 
