@@ -22,7 +22,7 @@ A simple source file might look something like this:
 </page>
 ```
 
-All XML elements in the source file must have a corresponding template, so in this case your project will need to have a `page` template and an `event-listing` template. Note that the `event-listing` element is the _content_ of the `page` element. The content of your elements can either be one or more subelements, or some text. For example, the content of the `event-listing` element is the text beginning with `The best banjo players in the state`. At this time Salal does not permit you to mix text and subelements in your content. So, this would be okay:
+All XML elements in the source file must have a corresponding template, so in this case your project will need to have a `page` template and an `event-listing` template. See the [[Templates]] page for details. Note that the `event-listing` element is the _content_ of the `page` element. The content of your elements can either be one or more subelements, or some text. For example, the content of the `event-listing` element is the text beginning with `The best banjo players in the state`. At this time Salal does not permit you to mix text and subelements in your content. So, this would be okay:
 
 ```
 <page>
@@ -48,3 +48,5 @@ But not this:
   <event-listing/>
 </page>
 ```
+
+Also note that because each XML element must have a corresponding template, you can't use regular HTML tags like `<h1>` or `<p>` in your source files - unless you also create a template for them. This can actually be quite useful, as it allows you to override the default styling associated with those tags while keeping the semantics. See [[Templates]] for an example of this.
