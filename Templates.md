@@ -51,5 +51,3 @@ In certain cases you may find it useful to create a template with the same name 
 Notice that not only have we applied a CSS class to the element, but we have used two tags rather than one. This allows you to do more sophisticated styling than could be accomplished with CSS classes alone. In this case, it allows us to limit the text decoration to the width of the text, rather than the full width of the page. The big advantage is that all of this complexity is encapsulated in the template. In the source file, you just use the `h1` template like you normally would.
 
 Of course, for this to work, you do still need CSS styles. You can use inline styles, but you will lose out on the many advantages of having a separate style sheet. See [[Using CSS styles]] for more information about using CSS style sheets.
-
-For more information on how Salal supports styling, see [[Using CSS styles]].
