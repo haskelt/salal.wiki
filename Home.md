@@ -1,6 +1,6 @@
 Welcome to the Salal wiki!
 
-* [[What is Salal?]]
+* [[About Salal]]
 * [[Installation]]
 * [[Components of a Salal project]]
 * [[Source files]]
