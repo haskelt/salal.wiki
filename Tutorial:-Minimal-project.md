@@ -45,5 +45,24 @@ The `design/templates` directory contains the templates that are used to build t
     <title>{{this.title}} - {{SITE_TITLE}}</title>
 ```
 
-This is where the project variable that was defined in the profiles file gets substituted in. Double braces in templates indicate a variable substitution. You will notice that there is another variable substitution here as well, for the variable `this.title`. Variable names beginning with `this.` are template variables; their values are provided when a template is used in a source file.
+This is where the project variable that was defined in the profiles file gets substituted in. Double braces in templates indicate a variable substitution. You will notice that there is another variable substitution here as well, for the variable `this.title`. Variable names beginning with `this.` are template variables; their values are provided when a template is used in a source file. Another example of a template variable can be found later in the file:
 
+```
+    <main>
+      {{this.content}}
+    </main>
+```
+
+The variable `this.content` is special because it's value can be not only text, but also other templates. This is how Salal implements nested templates.
+
+Let's look at one more example of a template to illustrate how nested templates can work, specifically `bird-details.html`. Here's what that template looks like:
+
+```
+<section class="bird-details">
+  <div class="detail-item"><span class="detail-label">Latin name:</span> <span class="detail-value">{{this.latin_name}}</span></div>
+  <div class="detail-item"><span class="detail-label">Habitat:</span> <span class="detail-value">{{this.habitat}}</span></div>
+  <div class="detail-item"><span class="detail-label">Wingspan:</span> <span class="detail-value">{{this.wingspan}}</span></div>
+</section>
+```
+
+This template provides a layout for three pieces of information about a bird: It's Latin name, its habitat, and its wingspan. Each piece of information is provided via a template variable - `this.latin_name`, `this.habitat`, and `this.wingspan`. In order to create a page presenting this information, your source file would first use the `page` template, and then set its `content` variable to be the `bird-details` template. In this way templates function as reusable building blocks for creating various kinds of pages. The precise way this is done will become more clear once we look at a source file, which we turn to next.
