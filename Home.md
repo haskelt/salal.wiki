@@ -2,9 +2,9 @@ Welcome to the Salal wiki!
 
 * [[About Salal]]
 * [[Installation]]
-* [[Tutorials]]
+* Tutorials
     * [[Minimal Project Tutorial]]
-* [[Reference]]
+* Reference
     * [[Components of a Salal project]]
     * [[Source files]]
     * [[Templates]]
