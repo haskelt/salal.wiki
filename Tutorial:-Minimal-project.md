@@ -84,6 +84,18 @@ Here's an example of one of the source files in the demo, specifically `content/
 
 This file tells Salal to start by using the `page` template. Note that when you refer to a template in a source file, you don't need to include the `.html` extension, that is assumed. For the `page` template, the `title` template variable is set to `Northern Flicker`, and the `content` template variable is set to whatever is between the open and close tags. In this case that content consists two other templates, `bird-heading` and `bird-details`. We looked at the `bird-details` template above; now you can see how the values for the template variables are specified. Note that you do not use `this.` before the variable name when defining a template variable, only when inserting it within a template. In the source file, it's clear from its location that it's a template variable. But in a template, it's important to let Salal know whether you are trying to insert a template variable or a project variable. The `this.` notation indicates that it's a template variable.
 
+# Adding resource files
+
+It's hard to imagine building a modern website without using CSS, and use of JavaScript isn't far behind. We haven't talked yet about how you can incorporate external resource files like this into your project.
+
+You might have noticed in the `page.html` template file that it referenced a local style sheet:
+
+```
+    <link rel="stylesheet" href="/css/style.css" type="text/css" />
+```
+
+You will find this style sheet in `design/resources/css/style.css`. When Salal builds a site, everything in the `design/resources` directory gets copied over to the appropriate build directory. So if we were building the `test` profile, it would end up in `build/test`, where it can then be used by your pages.
+
 # Building the site
 
 Once you've defined the profiles, assembled the templates you need, and created your source files, you're ready to build the site. In this case we've only created one profile, called `test`. We can build the site using that profile like this:
