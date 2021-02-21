@@ -1,4 +1,4 @@
-This tutorial covers the critical files that are necessary in order for Salal to actually build a site, using one of the `minimal-project` demo provided on Github to illustrate. After completing this tutorial, you will have a basic understanding of how Salal works. You can then use the reference guide to learn more about individual features.
+This tutorial covers the critical files that are necessary in order for Salal to actually build a site, using the `minimal-project` demo provided on Github to illustrate. After completing this tutorial, you will have a basic understanding of how Salal works. You can then use the reference guide to learn more about individual features.
 
 # Getting the demo
 
@@ -66,3 +66,24 @@ Let's look at one more example of a template to illustrate how nested templates 
 ```
 
 This template provides a layout for three pieces of information about a bird: It's Latin name, its habitat, and its wingspan. Each piece of information is provided via a template variable - `this.latin_name`, `this.habitat`, and `this.wingspan`. In order to create a page presenting this information, your source file would first use the `page` template, and then set its `content` variable to be the `bird-details` template. In this way templates function as reusable building blocks for creating various kinds of pages. The precise way this is done will become more clear once we look at a source file, which we turn to next.
+
+# Preparing source files
+
+Here's an example of one of the source files in the demo, specifically `content/northern-flicker/index.xml`:
+
+```
+<page title="Northern Flicker">
+  <bird-heading>Northern Flicker</bird-heading>
+  <bird-details
+      latin_name="Colaptes auratus"
+      habitat="Open woodlands"
+      wingspan="42-51cm"
+      />
+</page>
+```
+
+This file tells Salal to start by using the `page` template. Note that when you refer to a template in a source file, you don't need to include the `.html` extension, that is assumed. For the `page` template, the `title` template variable is set to `Northern Flicker`, and the `content` template variable is set to whatever is between the open and close tags. In this case that content consists two other templates, `bird-heading` and `bird-details`. We looked at the `bird-details` template above; now you can see how the values for the template variables are specified. Note that you do not use `this.` before the variable name when defining a template variable, only when inserting it within a template. In the source file, it's clear from its location that it's a template variable. But in a template, it's important to let Salal know whether you are trying to insert a template variable or a project variable. The `this.` notation indicates that it's a template variable.
+
+#
+
+
