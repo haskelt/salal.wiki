@@ -84,6 +84,21 @@ Here's an example of one of the source files in the demo, specifically `content/
 
 This file tells Salal to start by using the `page` template. Note that when you refer to a template in a source file, you don't need to include the `.html` extension, that is assumed. For the `page` template, the `title` template variable is set to `Northern Flicker`, and the `content` template variable is set to whatever is between the open and close tags. In this case that content consists two other templates, `bird-heading` and `bird-details`. We looked at the `bird-details` template above; now you can see how the values for the template variables are specified. Note that you do not use `this.` before the variable name when defining a template variable, only when inserting it within a template. In the source file, it's clear from its location that it's a template variable. But in a template, it's important to let Salal know whether you are trying to insert a template variable or a project variable. The `this.` notation indicates that it's a template variable.
 
-#
+# Building the site
 
+Once you've defined the profiles, assembled the templates you need, and created your source files, you're ready to build the site. In this case we've only created one profile, called `test`. We can build the site using that profile like this:
+
+```
+python -m salal build test
+```
+
+The profile name at the end is optional, if you don't provide it, Salal will use whatever profile is listed first in `profiles.json`. So we could also have just done this:
+
+```
+python -m salal build
+```
+
+You should get some output showing what Salal is doing. After the build is complete, the site files can be found in `build/test`.
+
+That covers the basics of using Salal. Salal does have a lot of features we haven't covered here, but it's intentionally designed so that you only need to learn about the features you want to use. If you want to learn more about what it can do, take a look at the pages in the Reference section of the wiki. 
 
