@@ -14,4 +14,5 @@ Welcome to the Salal wiki!
     * [[Resources]]
     * [[Using CSS styles]]
     * [[Modules]]
+    * [[Custom actions]]
 
