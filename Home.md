@@ -13,6 +13,7 @@ Welcome to the Salal wiki!
 * Advanced Features
     * [[Resources]]
     * [[Using CSS styles]]
+    * [[Themes]]
     * [[Modules]]
     * [[Custom actions]]
 
