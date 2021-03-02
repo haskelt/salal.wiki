@@ -1,4 +1,4 @@
-For all but the simplest sites, you will probably want to have one or more external CSS style sheets. There are a few different ways you can use style sheets in Salal. The simplest is to load a style sheet via your `page` template; here's an example:
+For all but the simplest sites, you will probably want to have one or more external CSS style sheets. To make your style sheets available to your web pages, you should put them in the `design/resources` directory (see [[Resources]] for more details about this directory). For example, suppose you had a style sheet `design/resources/css/style.css`. You could then load that style sheet via a page template, like this:
 
 ```
 <!doctype html>
@@ -17,7 +17,7 @@ For all but the simplest sites, you will probably want to have one or more exter
 </html>
 ```
 
-This approach works well for styles that will be used on most or all of the pages on your site. If you need to customize your styles on a per-page basis, one approach is to use an attribute on the page element to indicate what style sheet to use for that page. For example, you could have this in your source file:
+If you need to customize your styles on a per-page basis, one approach is to use an attribute on the page element to indicate what style sheet to use for that page. For example, you could have this in your source file:
 
 ```
 <page style="blogpost">
