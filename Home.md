@@ -11,6 +11,7 @@ Welcome to the Salal wiki!
     * [[Build profiles]]
     * [[Running Salal]]
 * Advanced Features
+    * [[Resources]]
     * [[Using CSS styles]]
     * [[Modules]]
 
