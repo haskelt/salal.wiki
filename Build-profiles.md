@@ -18,23 +18,16 @@ The `common` section is optional. Any configuration information you place in it 
 
 Within each section of the file, you can have a `system` subsection and a `project` subsection. Both are optional. The `system` subsection is for variables that control how Salal operates. The `project` subsection is for variables that you want available to the templating engine as your site is being built. A brief example will help illustrate the typical use of each.
 
-The appropriate way to deploy a site can vary depending on your OS, what tools you have installed, the requirements of a hosting provider, and so on. In Salal, you indicate the appropriate command line to use with a system variable called `deploy_command`. Assuming the same command will be used for all your profiles, it makes sense to put it in the `common` section so you only have to specify it once. Here's an example of what that might look like in the profile file:
+You may have a set of templates, CSS styles, or other design elements that you'd like to be able to use on multiple sites. Salal supports that through the use of [[Themes]]. You tell Salal to use a particular theme for your project by defining a system variable `theme_root`, which points to the directory where the theme files can be found:
 
 ```
 common
 |---system
-    |---deploy_command: rsync -e "/usr/bin/ssh" -av --exclude=/.well-known/ --delete {{build_dir}}/ {{deploy_destination}}
+    |---paths
+        |---theme_root: /home/mario/my_themes/cool_design"
 ```
 
-The text `{{build_dir}}` and `{{deploy_destination}}` are variable references. The variable references are replaced with the appropriate values at the time Salal deploys the site. The variable `build_dir` is set by Salal automatically. However, `deploy_destination` is something only the user would know, so it must be specified in the profiles file. Since there is no deploy destination for the `test` profile, this time we will put it in the `production` section rather than `common`:
-
-```
-production
-|---system
-    |---deploy-destination: sally@neatserver.com:myapp.mybiz.com
-```
-
-Thus far, we've been talking about variables that Salal uses for its own purposes. However, you may also have your own things that need to change depending on the profile. As an example, suppose you have a Python backend for your site. As part of that, you have several Python scripts that are run to handle requests coming in from the client. These scripts need to indicate where the Python interpreter can be found. And it's in a different location on the test machine and on the server. That can be handled with a project variable. First, put a variable reference in your script files:
+Turning to project variables, suppose you have a Python backend for your site. As part of that, you have several Python scripts that are run to handle requests coming in from the client. These scripts need to indicate where the Python interpreter can be found. And it's in a different location on the test machine and on the server. That can be handled with a project variable. First, put a variable reference in your script files:
 
 ```
 #!{{python_path}}
