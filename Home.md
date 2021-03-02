@@ -4,12 +4,13 @@ Welcome to the Salal wiki!
 * [[Installation]]
 * Tutorials
     * [[Minimal Project Tutorial]]
-* Reference
+* Core Concepts
     * [[Components of a Salal project]]
     * [[Source files]]
     * [[Templates]]
     * [[Build profiles]]
     * [[Running Salal]]
+* Advanced Features
     * [[Using CSS styles]]
     * [[Modules]]
 
