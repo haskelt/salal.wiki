@@ -16,6 +16,8 @@ production
 
 The `common` section is optional. Any configuration information you place in it will be used as a default value for all profiles. If you specify a value in both the `common` section and in a specific profile, the value from the specific profile will be used.
 
+The first section in the file other than `common` will be treated as the default profile. This is the profile that will be used if you run Salal without explicitly specifying a profile.
+
 Within each section of the file, you can have a `system` subsection and a `project` subsection. Both are optional. The `system` subsection is for variables that control how Salal operates. The `project` subsection is for variables that you want available to the templating engine as your site is being built. A brief example will help illustrate the typical use of each.
 
 You may have a set of templates, CSS styles, or other design elements that you'd like to be able to use on multiple sites. Salal supports that through the use of [[Themes]]. You tell Salal to use a particular theme for your project by defining a system variable `theme_root`, which points to the directory where the theme files can be found:
