@@ -29,7 +29,7 @@ The contents of `profiles.json` for this demo are shown below.
 {
     "test": {
 	"project": {
-	    "SITE_TITLE": "PNW Birds"
+	    "site_title": "PNW Birds"
 	}
     }
 }
@@ -42,10 +42,10 @@ In this case, the file defines one build profile called `test`. That profile def
 The `design/templates` directory contains the templates that are used to build the demo site. Template files should have an `.html` extension, and most of their content is usually HTML code. You will need at least one top-level template that builds a valid HTML page; in this case we have just called it `page.html`. The whole template is too long to reproduce here, but there are a few specific sections that are worth looking at. Near the top is the following line:
 
 ```
-    <title>{{this.title}} - {{SITE_TITLE}}</title>
+    <title>{{this.title}} - {{project.site_title}}</title>
 ```
 
-This is where the project variable that was defined in the profiles file gets substituted in. Double braces in templates indicate a variable substitution. You will notice that there is another variable substitution here as well, for the variable `this.title`. Variable names beginning with `this.` are template variables; their values are provided when a template is used in a source file. Another example of a template variable can be found later in the file:
+This is where the project variable that was defined in the profiles file gets substituted in. Double braces in templates indicate a variable substitution. Variable names beginning with `project.` are project variables, defined in the profiles file. You will notice that there is another variable substitution here as well, for the variable `this.title`.  Variable names beginning with `this.` are template variables; their values are provided when a template is used in a source file. Another example of a template variable can be found later in the file:
 
 ```
     <main>
