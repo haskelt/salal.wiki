@@ -32,7 +32,7 @@ common
 Turning to project variables, suppose you have a Python backend for your site. As part of that, you have several Python scripts that are run to handle requests coming in from the client. These scripts need to indicate where the Python interpreter can be found. And it's in a different location on the test machine and on the server. That can be handled with a project variable. First, put a variable reference in your script files:
 
 ```
-#!{{python_path}}
+#!{{project.python_path}}
 ```
 
 Then, specify the appropriate path for each profile in your profiles file:
@@ -49,7 +49,7 @@ production
 This technique can also be used for building web pages, CSS, JavaScript scripts, SVG files, or any other kind of file where Salal can do variable substitution. And it can sometimes be useful even when the value is consistent across profiles. For example, suppose all pages of a particular type should load a given CSS file. You could hard-code the URL for the CSS file in your page template. However, it may be better for maintainability to use a project variable instead. You can put something like this in your template:
 
 ```
-<link rel="stylesheet" href="{{special_style_file}}" type="text/css" />
+<link rel="stylesheet" href="{{project.special_style_file}}" type="text/css" />
 ```
 
 And then put this in your profiles file:
