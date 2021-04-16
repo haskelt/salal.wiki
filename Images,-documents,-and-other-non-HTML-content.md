@@ -9,3 +9,12 @@ site_root
      |____report.pdf
 ```
 
+To reduce the chance that you accidentally put files up on your live site that you didn't intend to be there, Salal takes a "whitelist" approach to what file types to copy from the content directory to the build directory. The whitelist is provided as a system variable called `content_file_types`. 
+
+```
+"common" : {
+    "system" : {
+        "content_file_types": [ "xml", "png", "jpg", "svg", "docx", "pdf", "sav" ]
+    }
+}
+```
