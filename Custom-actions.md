@@ -1,6 +1,6 @@
 Salal is designed for one specific task, which is building websites. However, in the process of developing a site, you may want to perform various other utility actions. For example, you might want to deploy your site to a server. For convenience, Salal provides a way to define custom actions that will execute a set of external commands, or a mix of built-in and external commands. 
 
-Custom actions are configured by the use of [[System variables]], specifically the variable `action_commands`. Here is an example of a profiles file defining an action `deploy` that uses the *nix tool `rsync` to copy the build directory to a server:
+Custom actions are configured by the use of [[System variables]], specifically the variable `action_commands`. Here is an example of a project config file defining an action `deploy` that uses the *nix tool `rsync` to copy the build directory to a server:
 
 ```
 {
