@@ -1,6 +1,6 @@
 It is common to be simultaneously working with different versions of a website, each of which needs to be built in slightly different ways. A common scenario is to have a local version of the site so that you can test it on your own machine, and a production version that is deployed to a server. In Salal, build profiles are used to store information about how to build and deploy the site in each case.
 
-Build profiles are placed in a JSON-format file called `config/profiles.json`. Here is a sample of the basic file structure for the scenario where you need test and production profiles. For clarity we just show the tree structure, not the full JSON syntax:
+Build profiles are placed in a JSON-format configuration file called `config/project_config.json`. Here is a sample of the basic file structure for the scenario where you need test and production profiles. For clarity we just show the tree structure, not the full JSON syntax:
 
 ```
 common
@@ -35,7 +35,7 @@ Turning to project variables, suppose you have a Python backend for your site. A
 #!{{project.python_path}}
 ```
 
-Then, specify the appropriate path for each profile in your profiles file:
+Then, specify the appropriate path for each profile in your project config file:
 
 ```
 test
@@ -52,7 +52,7 @@ This technique can also be used for building web pages, CSS, JavaScript scripts,
 <link rel="stylesheet" href="{{project.special_style_file}}" type="text/css" />
 ```
 
-And then put this in your profiles file:
+And then put this in your project config file:
 
 ```
 common
