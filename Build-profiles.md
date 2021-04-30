@@ -46,7 +46,7 @@ production
     |---python_path: /home/sally/opt/python-3.6.2/bin/python3
 ```
 
-This technique can also be used for building web pages, CSS, JavaScript scripts, SVG files, or any other kind of file where Salal can do variable substitution. And it can sometimes be useful even when the value is consistent across profiles. For example, suppose all pages of a particular type should load a given CSS file. You could hard-code the URL for the CSS file in your page template. However, it may be better for maintainability to use a project variable instead. You can put something like this in your template:
+This technique can also be used for building web pages, CSS, JavaScript scripts, or any other kind of file where you've configured Salal to do variable substitution. And it can sometimes be useful even when the value is consistent across profiles. For example, suppose all pages of a particular type should load a given CSS file. You could hard-code the URL for the CSS file in your page template. However, it may be better for maintainability to use a project variable instead. You can put something like this in your template:
 
 ```
 <link rel="stylesheet" href="{{project.special_style_file}}" type="text/css" />
