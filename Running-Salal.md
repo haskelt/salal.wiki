@@ -1,17 +1,17 @@
 You can run Salal from the command line like this:
 
 ```
-salal <action> <build_profile>
+python -m salal <action> <build_profile>
 ```
 
-The `<build_profile>` argument is optional; if omitted, the default build profile is used (i.e, the profile that appears first in your `profiles.json` file.
+The `<build_profile>` argument is optional; if omitted, the default build profile is used (i.e, the profile that appears first in your `project_config.json` file.
 
 Here are a few examples:
 
 ```
-salal build test
-salal deploy production
-salal clean
+python -m salal build test
+python -m salal deploy production
+python -m salal clean
 
 ```
 
