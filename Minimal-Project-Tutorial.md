@@ -33,7 +33,7 @@ Every project requires a project configuration file, which is in JSON format. Th
 }
 ```
 
-Salal will run if all you do is define a build profile. More commonly, though, you will want to use that profile to set the values of [[System Variables]] and [[Project Variables]]. In this case, the `test` profile defines one project variable called `site_title` and gives it the value `PNW Birds`. Project variables are used to insert a particular string of text into a template when the site is built, so let's now turn our attention to templates.
+Salal will run if all you do is define a build profile. More commonly, though, you will want to use that profile to set the values of [[System variables]] and [[Project variables]]. In this case, the `test` profile defines one project variable called `site_title` and gives it the value `PNW Birds`. Project variables are used to insert a particular string of text into a template when the site is built, so let's now turn our attention to templates.
 
 # Working with templates
 
