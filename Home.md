@@ -17,4 +17,5 @@ Welcome to the Salal wiki!
     * [[Modules]]
     * [[System variables]]
     * [[Custom actions]]
+* [[Change Log]]
 
