@@ -3,3 +3,4 @@
 * Config files now called 'system_config.json', 'user_config.json', and 'project_config.json'
 * In project config, 'system' variables renamed to 'parameters', 'project' variables renamed to 'site'
 * In variable substitution any uses of the 'project.' notation now need to use 'site.' instead
+* Fixed bug where 'system_config.json' wasn't getting included in the Python package
