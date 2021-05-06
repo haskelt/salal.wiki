@@ -1,3 +1,7 @@
+## 0.24.1-beta
+
+* Fixed bug where site variables didn't work properly in simple expansion handler
+
 ## 0.24.0-beta
 
 * Config files now called 'system_config.json', 'user_config.json', and 'project_config.json'
