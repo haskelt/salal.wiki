@@ -1,3 +1,9 @@
+## 0.26.0-beta
+
+* Removed profiles parameter from project config file, available profiles inferred from contents of config/profiles directory
+* In the theme directory, moved 'templates', 'resources', and 'modules' to a 'design' subdirectory to parallel the structure of the project directory
+* In the Salal root directory, moved 'system_config.json' into a 'config' subdirectory, to better parallel the project and theme directory structure
+
 ## 0.25.0-beta
 
 * 'site' variables renamed to 'globals'
