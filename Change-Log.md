@@ -1,3 +1,7 @@
+## 0.25.0-beta
+
+* 'site' variables renamed to 'globals'
+
 ## 0.24.1-beta
 
 * Fixed bug where site variables didn't work properly in simple expansion handler
