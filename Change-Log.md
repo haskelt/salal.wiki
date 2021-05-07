@@ -1,6 +1,7 @@
 ## 0.25.0-beta
 
 * 'site' variables renamed to 'globals'
+* System config and user config files now have sections for parameters and globals, rather than just containing parameters
 
 ## 0.24.1-beta
 
