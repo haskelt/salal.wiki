@@ -2,6 +2,9 @@
 
 * 'site' variables renamed to 'globals'
 * System config and user config files now have sections for parameters and globals, rather than just containing parameters
+* Project config files now only contain the definitions that previously were under the 'common' section
+* Added a 'profiles' parameter to play the role previously played by the sections in the project config file
+* Profile-specific configuration now is placed in a separate file under config/profiles in the project directory
 
 ## 0.24.1-beta
 
