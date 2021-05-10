@@ -1,5 +1,7 @@
 * [[About Salal]]
 * [[Installation]]
+* Tutorials
+    * [[Minimal project tutorial]]
 * Core concepts
     * [[Components of a Salal project]]
     * [[Source files]]
