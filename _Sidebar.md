@@ -8,3 +8,5 @@
 * Getting more out of Salal
     * [[Resources]]
     * [[Non HTML content]]
+    * [[Modules]]
+    * [[Configuration files]]
