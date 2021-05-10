@@ -1,4 +1,4 @@
-The general format for running salal is as follows:
+The general format for running salal is
 
 ```
 python -m salal <action> [<profile>]
