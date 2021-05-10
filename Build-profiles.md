@@ -2,45 +2,32 @@ It is common to be simultaneously working with different versions of a website, 
 
 Build profile configuration files must be placed in a directory `config/profiles`. They have the same format as any other Salal config file. The name of the profile is taken from the name of the config file. For example, if you have a file `config/profiles/production.json`, you can use that profile by specifying `production` after the action when you run Salal, like `python -m salal build production`.
 
+If you specify a profile when you run Salal, the corresponding configuration file will be loaded after the project configuration. This means that if a variable in the profile configuration has the same name as one in the project configuration, the value specified for the profile will override the one specified for the project.
 
-Within each section of the file, you can have a `system` subsection and a `project` subsection. Both are optional. The `system` subsection is for variables that control how Salal operates. The `project` subsection is for variables that you want available to the templating engine as your site is being built. A brief example will help illustrate the typical use of each.
-
-You may have a set of templates, CSS styles, or other design elements that you'd like to be able to use on multiple sites. Salal supports that through the use of [[Themes]]. You tell Salal to use a particular theme for your project by defining a system variable `theme_root`, which points to the directory where the theme files can be found:
-
-```
-common
-|---system
-    |---paths
-        |---theme_root: /home/mario/my_themes/cool_design"
-```
-
-Turning to project variables, suppose you have a Python backend for your site. As part of that, you have several Python scripts that are run to handle requests coming in from the client. These scripts need to indicate where the Python interpreter can be found. And it's in a different location on the test machine and on the server. That can be handled with a project variable. First, put a variable reference in your script files:
+To illustrate how you might use build profiles, suppose you have a Python backend for your site. As part of that, you have several Python scripts that are run to handle requests coming in from the client. These scripts need to indicate where the Python interpreter can be found. And it's in a different location on the test machine and on the server. That can be handled with a global variable. First, put a variable reference in your script files:
 
 ```
-#!{{project.python_path}}
+#!{{globals.python_path}}
 ```
 
-Then, specify the appropriate path for each profile in your project config file:
+Then, specify the appropriate path for each profile in the profile config file. For example, you might do this for a `local` profile:
 
 ```
-test
-|---project
-    |---python_path: C:/msys64/mingw64/bin/python.exe
-production
-|---project
-    |---python_path: /home/sally/opt/python-3.6.2/bin/python3
+{
+    "globals": {
+        "python_path": "C:/msys64/mingw64/bin/python.exe"
+    }
+}
 ```
 
-This technique can also be used for building web pages, CSS, JavaScript scripts, or any other kind of file where you've configured Salal to do variable substitution. And it can sometimes be useful even when the value is consistent across profiles. For example, suppose all pages of a particular type should load a given CSS file. You could hard-code the URL for the CSS file in your page template. However, it may be better for maintainability to use a project variable instead. You can put something like this in your template:
+And then do this for a `production` profile:
 
 ```
-<link rel="stylesheet" href="{{project.special_style_file}}" type="text/css" />
+{
+    "globals": {
+        "python_path": "/home/sally/opt/python-3.6.2/bin/python3"
+    }
+}
 ```
 
-And then put this in your project config file:
-
-```
-common
-|---project
-    |---special_style_file: /css/style_for_sally.css
-```
+This technique can also be used for building web pages, CSS, JavaScript scripts, or any other kind of file where you've configured Salal to do variable substitution.
