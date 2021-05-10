@@ -19,7 +19,7 @@ For example, if you created a file `design/resources/css/style.css`, you could t
 </html>
 ```
 
-If you need to customize your styles on a per-page basis, one approach is to use an attribute on the page element to indicate what style sheet to use for that page. For example, you could have this in your source file:
+If you need to customize your use of resource files on a per-page basis, one approach is to use an attribute on the page element. For example, you could have this in your source file:
 
 ```
 <page style="blogpost">
