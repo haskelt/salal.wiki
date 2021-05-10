@@ -16,7 +16,7 @@ And then put this in your project config file:
 }
 ```
 
-Note that Salal also substitutes global variables in CSS, JavaScript, and Python files. This can be handy if you have particular values that you need to use repeatedly, and want to be able to easily update without having to make changes in multiple places. For example, consider breakpoints for CSS media queries. You can put something like this in your CSS files: 
+Note that Salal also substitutes global variables in CSS, JavaScript, and Python files. This can be handy if you have particular values that you need to use repeatedly, and want to be able to easily update them without having to make changes in multiple places. For example, consider breakpoints for CSS media queries. You can put something like this in your CSS files: 
 
 ```
 @media (min-width: {{globals.medium_breakpoint}}) and (max-width: {{globals.wide_breakpoint}}) {
