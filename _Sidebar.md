@@ -13,3 +13,4 @@
     * [[Modules]]
     * [[Themes]]
 * Advanced topics
+    * [[Custom actions]]
