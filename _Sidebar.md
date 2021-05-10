@@ -8,5 +8,8 @@
 * Getting more out of Salal
     * [[Resources]]
     * [[Non HTML content]]
+    * [[Global variables]]
+    * [[Build profiles]]
     * [[Modules]]
-    * [[Project configuration]]
+    * [[Themes]]
+* Advanced topics
