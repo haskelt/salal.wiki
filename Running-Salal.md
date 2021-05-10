@@ -1,18 +1,32 @@
-You can run Salal from the command line like this:
+The general format for running salal is as follows:
 
 ```
-python -m salal <action> <build_profile>
+python -m salal <action> [<profile>]
 ```
 
-The `<build_profile>` argument is optional; if omitted, the default build profile is used (i.e, the profile that appears first in your `project_config.json` file.
+where `<profile>` is optional. If omitted, the profile will be set to `default`.
 
-Here are a few examples:
+You can build a basic Salal project like this:
+
+```
+python -m salal build
+```
+
+If you create [[Build profiles]], you can specify the profile to use with an additional argument:
 
 ```
 python -m salal build test
-python -m salal deploy production
-python -m salal clean
-
 ```
 
-Note that Salal has one built-in action, which is `build`. You can configure additional custom actions as desired for your workflow. For example, you might want a `deploy` action to push the site to a server, or a `clean` action to delete all the files created by `build` and get the project back to its initial state. Details on how to configure custom actions can be found on the [[Custom actions]] page.
+If you have defined [[Custom actions]], you can replace `build` with the name of one of those actions:
+
+```
+python -m salal clean
+```
+
+You can also specify a custom action and a profile:
+
+```
+python -m salal deploy production
+
+```
