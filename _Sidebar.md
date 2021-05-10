@@ -14,4 +14,6 @@
     * [[Themes]]
 * Advanced topics
     * [[Using parameters]]
+    * [[Build control]]
     * [[Custom actions]]
+    * [[The configuration hierarchy]]
