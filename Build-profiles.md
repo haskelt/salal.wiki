@@ -2,7 +2,7 @@ It is common to be simultaneously working with different versions of a website, 
 
 Build profile configuration files must be placed in a directory `config/profiles`. They have the same format as any other Salal config file. The name of the profile is taken from the name of the config file. For example, if you have a file `config/profiles/production.json`, you can use that profile by specifying `production` after the action when you run Salal, like `python -m salal build production`.
 
-If you specify a profile when you run Salal, the corresponding configuration file will be loaded after the project configuration. This means that if a variable in the profile configuration has the same name as one in the project configuration, the value specified for the profile will override the one specified for the project.
+If you specify a profile when you run Salal, the corresponding configuration file will be loaded after the project configuration. If a variable in the profile configuration has the same name as one in the project configuration, the value specified for the profile will override the one specified for the project.
 
 To illustrate how you might use build profiles, suppose you have a Python backend for your site. As part of that, you have several Python scripts that are run to handle requests coming in from the client. These scripts need to indicate where the Python interpreter can be found. And it's in a different location on the test machine and on the server. That can be handled with a global variable. First, put a variable reference in your script files:
 
