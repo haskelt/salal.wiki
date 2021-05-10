@@ -15,7 +15,7 @@
     * [[Modules]]
     * [[Themes]]
 * Advanced topics
-    * [[Using parameters]]
+    * [[Parameters]]
     * [[Build control]]
     * [[Custom actions]]
     * [[Configuration files]]
