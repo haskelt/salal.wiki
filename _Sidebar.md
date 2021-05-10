@@ -1,2 +1,4 @@
-[[About Salal]]
-[[Resources]]
+* [[About Salal]]
+* [[Installation]]
+* Getting more out of Salal
+* [[Resources]]
