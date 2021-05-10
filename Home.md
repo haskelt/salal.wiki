@@ -1,4 +1,5 @@
 Welcome to the Salal wiki!
+(v0.26.0-beta)
 
 * [[About Salal]]
 * [[Installation]]
