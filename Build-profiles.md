@@ -1,22 +1,7 @@
 It is common to be simultaneously working with different versions of a website, each of which needs to be built in slightly different ways. A common scenario is to have a local version of the site so that you can test it on your own machine, and a production version that is deployed to a server. In Salal, build profiles are used to store information about how to build and deploy the site in each case.
 
-Build profiles are placed in a JSON-format configuration file called `config/project_config.json`. Here is a sample of the basic file structure for the scenario where you need test and production profiles. For clarity we just show the tree structure, not the full JSON syntax:
+Build profile configuration files must be placed in a directory `config/profiles`. They have the same format as any other Salal config file. The name of the profile is taken from the name of the config file. For example, if you have a file `config/profiles/production.json`, you can use that profile by specifying `production` after the action when you run Salal, like `python -m salal build production`.
 
-```
-common
-|---system
-|---project
-test
-|---system
-|---project
-production
-|---system
-|---project
-```
-
-The `common` section is optional. Any configuration information you place in it will be used as a default value for all profiles. If you specify a value in both the `common` section and in a specific profile, the value from the specific profile will be used.
-
-The first section in the file other than `common` will be treated as the default profile. This is the profile that will be used if you run Salal without explicitly specifying a profile.
 
 Within each section of the file, you can have a `system` subsection and a `project` subsection. Both are optional. The `system` subsection is for variables that control how Salal operates. The `project` subsection is for variables that you want available to the templating engine as your site is being built. A brief example will help illustrate the typical use of each.
 
