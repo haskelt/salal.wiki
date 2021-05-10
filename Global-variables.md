@@ -1,7 +1,6 @@
-For relatively simple projects, it may be sufficient to just use template files, content files, and resources. However, to unlock some of the more powerful features of Salal, you will also need to use configuration files. 
+For relatively simple projects, it may be sufficient to just use template files, content files, and resources. However, to unlock some of the more powerful features of Salal, you will also need to use [[Configuration files]]. One of the most common use cases involves using a project configuration file to define some global variables.
 
-
-And it can sometimes be useful even when the value is consistent across profiles. For example, suppose all pages of a particular type should load a given CSS file. You could hard-code the URL for the CSS file in your page template. However, it may be better for maintainability to use a project variable instead. You can put something like this in your template:
+As an example, suppose all pages of a particular type should load a given CSS file. You could hard-code the URL for the CSS file in your page template. However, it may be better for maintainability to use a global variable instead. You can put something like this in your template:
 
 ```
 <link rel="stylesheet" href="{{globals.special_style_file}}" type="text/css" />
@@ -17,13 +16,24 @@ And then put this in your project config file:
 }
 ```
 
-Within each section of the file, you can have a `system` subsection and a `project` subsection. Both are optional. The `system` subsection is for variables that control how Salal operates. The `project` subsection is for variables that you want available to the templating engine as your site is being built. A brief example will help illustrate the typical use of each.
-
-You may have a set of templates, CSS styles, or other design elements that you'd like to be able to use on multiple sites. Salal supports that through the use of [[Themes]]. You tell Salal to use a particular theme for your project by defining a system variable `theme_root`, which points to the directory where the theme files can be found:
+Note that Salal also substitutes global variables in CSS, JavaScript, and Python files. This can be handy if you have particular values that you need to use repeatedly, and want to be able to easily update without having to make changes in multiple places. For example, consider breakpoints for CSS media queries. You can put something like this in your CSS files: 
 
 ```
-common
-|---system
-    |---paths
-        |---theme_root: /home/mario/my_themes/cool_design"
+@media (min-width: {{globals.medium_breakpoint}}) and (max-width: {{globals.wide_breakpoint}}) {
+    .grid-wrapper {
+        grid-gap: 1.0rem;
+        padding: 0 2.3rem;
+    }
+}
+```
+
+And then put something like this in your project config file:
+
+```
+{
+    "globals": {
+	"medium_breakpoint" : "63.5rem",
+        "wide_breakpoint" : "75rem"
+    }
+}
 ```
