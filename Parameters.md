@@ -1,19 +1,19 @@
-Under construction
+UNDER CONSTRUCTION
 
 
-If you need to reference a system variable that is more than one level under `system` in your profiles file, you can use the dot notation illustrated above with {{paths.theme_root}}. That reference corresponds to the `theme_root` variable shown below:
+If you need to reference a parameter that is more than one level under `parameters` in your config file, you can use a dot to separate each level. For example, suppose you had the following in your config file:
 
 ```
 {
-    "common" : {
-	"system" : {
-	    "paths": {
-		"theme_root": "C:/Users/Plato/Documents/Courses/course_site_theme/"
-	    }
-        }
+    "parameters" : {
+        "paths": {
+	    "theme_root": "C:/Users/Plato/Documents/Courses/course_site_theme/"
+	}
     }
 }
 ```
+
+You could then reference the parameter `theme_root` like this: `{{paths.theme_root}}`.
 
 
 
