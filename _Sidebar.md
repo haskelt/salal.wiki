@@ -9,4 +9,4 @@
     * [[Resources]]
     * [[Non HTML content]]
     * [[Modules]]
-    * [[Configuration files]]
+    * [[Project configuration]]
