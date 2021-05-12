@@ -3,7 +3,7 @@ Salal is a tool that is similar to `make` or `maven`, but designed for building 
 In Salal, the equivalent of a function or method is a _template_. An example of a simple template is shown below:
 
 ```
-<div class="event-list__event-location">
+<div class="event-listing__event-location">
   <div class="event-listing__event-location--location">
     {{this.venue}}, {{this.address}}, {{this.city}}, {{this.state}}
   </div>
