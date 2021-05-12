@@ -15,35 +15,19 @@ Every Salal project requires at least two directories:
 
 **content** - This contains XML source files, one for each page on your site. Each source file must invoke one or more templates, and also provide the necessary parameters for those templates. The parameters are how you specify the unique content of that particular page (text, images, and so on).
 
-In addition, when Salal builds a site, a **build** directory, where it puts the resulting files. If you haven't defined any [[Build profiles]], the files will be placed in `build/default`.
+In addition, when Salal builds a site, it will create a **build** directory, where it puts the resulting files. If you haven't defined any [[Build profiles]], the files will be placed in `build/default`.
 
-**config** - For more
-
-# Setting up a project configuration
-
-Every project requires a project configuration file, which is in JSON format. This file should contain one or more sections which define build profiles. The contents of `project_config.json` for this demo are shown below. In this case, the file defines one build profile called `test`.
-
-```json
-{
-    "test": {
-	"project": {
-	    "site_title": "PNW Birds"
-	}
-    }
-}
-```
-
-Salal will run if all you do is define a build profile. More commonly, though, you will want to use that profile to set the values of [[System variables]] and [[Project variables]]. In this case, the `test` profile defines one project variable called `site_title` and gives it the value `PNW Birds`. Project variables are used to insert a particular string of text into a template when the site is built, so let's now turn our attention to templates.
+More complex projects will generally have a **config** directory as well. If you don't create one yourself, Salal will create it when you build your site so it can store dependency tracking information.
 
 # Working with templates
 
 The `design/templates` directory contains the templates that are used to build the demo site. Template files should have an `.html` extension, and most of their content is usually HTML code. You will need at least one top-level template that builds a valid HTML page; in this case we have just called it `page.html`. The whole template is too long to reproduce here, but there are a few specific sections that are worth looking at. Near the top is the following line:
 
 ```
-    <title>{{this.title}} - {{project.site_title}}</title>
+    <title>{{this.title}} - PNW Birds</title>
 ```
 
-This is where the project variable that was defined in the project config file gets substituted in. Double braces in templates indicate a variable substitution. Variable names beginning with `project.` are project variables, defined in the project config file. You will notice that there is another variable substitution here as well, for the variable `this.title`.  Variable names beginning with `this.` are template variables; their values are provided when a template is used in a source file. Another example of a template variable can be found later in the file:
+Double braces in templates indicate a variable substitution. Here, they indicate that the value of the variable `this.title` should be inserted.  Variable names beginning with `this.` are called template variables; their values are provided when a template is used in a source file. Another example of a template variable can be found later in the file:
 
 ```
     <main>
@@ -80,7 +64,7 @@ Here's an example of one of the source files in the demo, specifically `content/
 </page>
 ```
 
-This file tells Salal to start by using the `page` template. Note that when you refer to a template in a source file, you don't need to include the `.html` extension, that is assumed. For the `page` template, the `title` template variable is set to `Northern Flicker`, and the `content` template variable is set to whatever is between the open and close tags. In this case that content consists two other templates, `bird-heading` and `bird-details`. We looked at the `bird-details` template above; now you can see how the values for the template variables are specified. Note that you do not use `this.` before the variable name when defining a template variable, only when inserting it within a template. In the source file, it's clear from its location that it's a template variable. But in a template, it's important to let Salal know whether you are trying to insert a template variable or a project variable. The `this.` notation indicates that it's a template variable.
+This file tells Salal to start by using the `page` template. Note that when you refer to a template in a source file, you don't need to include the `.html` extension, that is assumed. For the `page` template, the `title` template variable is set to `Northern Flicker`, and the `content` template variable is set to whatever is between the open and close tags. In this case that content consists two other templates, `bird-heading` and `bird-details`. We looked at the `bird-details` template above; now you can see how the values for the template variables are specified. Note that you do not use `this.` before the variable name when defining a template variable, only when inserting it within a template. In the source file, it's clear from its location that it's a template variable. But in a template, it's important to let Salal know whether you are using template variables or [[Global variables]]. The `this.` notation indicates that it's a template variable.
 
 # Adding resource files
 
@@ -92,23 +76,17 @@ You might have noticed in the `page.html` template file that it referenced a loc
     <link rel="stylesheet" href="/css/style.css" type="text/css" />
 ```
 
-You will find this style sheet in `design/resources/css/style.css`. When Salal builds a site, everything in the `design/resources` directory gets copied over to the appropriate build directory. So if we were building the `test` profile, it would end up in `build/test`, where it can then be used by your pages.
+You will find this style sheet in `design/resources/css/style.css`. When Salal builds a site, everything in the `design/resources` directory gets copied over to the appropriate build directory. So if we are just using the default configuration, it would end up in `build/default`, where it can then be used by your pages.
 
 # Building the site
 
-Once you've defined build profiles, assembled the templates you need, and created your source files, you're ready to build the site. In this case we've only created one profile, called `test`. We can build the site using that profile like this:
-
-```
-python -m salal build test
-```
-
-The profile name at the end is optional, if you don't provide it, Salal will use whatever profile is listed first in `project_config.json`. So we could also have just done this:
+Once you've defined build profiles, assembled the templates you need, and created your source files, you're ready to build the site. Here's how to do that:
 
 ```
 python -m salal build
 ```
 
-You should get some output showing what Salal is doing. After the build is complete, the site files can be found in `build/test`.
+You should get some output showing what Salal is doing. After the build is complete, the site files can be found in `build/default`.
 
 That covers the basics of using Salal. Salal does have a lot of features we haven't covered here, but it's intentionally designed so that you only need to learn about the features you want to use. If you want to learn more about what it can do, take a look at the other pages in the wiki. 
 
