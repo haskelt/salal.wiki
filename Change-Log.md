@@ -1,3 +1,7 @@
+## 0.26.1-beta
+
+* Updated minimal project demo to work with the current Salal version
+
 ## 0.26.0-beta
 
 * Removed profiles parameter from project config file, available profiles inferred from contents of config/profiles directory
