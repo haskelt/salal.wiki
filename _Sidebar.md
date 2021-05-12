@@ -20,3 +20,4 @@
     * [[Build control]]
     * [[Custom actions]]
     * [[Configuration files]]
+* [[Change log]]
