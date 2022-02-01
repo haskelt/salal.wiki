@@ -70,4 +70,4 @@ The project config file is useful for any globals or parameters that are specifi
 
 Default location: `<project_dir>/config/profiles/<profile_name>.json`
 
-[[Profiles]] provide an easy way to build multiple versions of the same project that are based on the same source files, like a test version and a production version.
+[[Build profiles]] provide an easy way to build multiple versions of the same project that are based on the same source files, like a test version and a production version.
