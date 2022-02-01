@@ -1,6 +1,6 @@
 Salal is designed to make it easy for you to customize its behavior for your particular use cases. One way this can be done is with configuration files. Configuration files should be in JSON format, and have two main sections, both of which are optional:
-* Parameters
-* Globals
+* Globals* Parameters
+
 
 Parameters change how Salal operates.
 
