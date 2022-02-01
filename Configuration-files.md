@@ -48,7 +48,7 @@ This is useful when you have particular kinds of configuration that you use for 
 
 Default location: `<theme_dir>/config/theme_config.json`
 
-Themes are useful when you have templates, code, CSS, etc. that you use for multiple related projects. You can learn more on the Themes page. You can tell Salal you want to use a theme by providing the path to the theme directory, like this:
+Themes are useful when you have templates, code, CSS, etc. that you use for multiple related projects. You can learn more on the [[Themes]] page. You can tell Salal you want to use a theme by providing the path to the theme directory in one of the other config files, like this:
 ```
 {
     "parameters": {
@@ -65,3 +65,9 @@ It is typical to specify a theme in the project config file. Note that in this c
 Default location: `<project_dir>/config/project_config.json`
 
 The project config file is useful for any globals or parameters that are specific to a particular project.
+
+## Profile configuration
+
+Default location: `<project_dir>/config/profiles/<profile_name>.json`
+
+[[Profiles]] provide an easy way to build multiple versions of the same project that are based on the same source files, like a test version and a production version.
