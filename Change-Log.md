@@ -1,3 +1,7 @@
+## 0.27.0-beta
+
+* Added support for referencing variables defined on the parent of the current node, in addition to variables defined for the current node itself.
+
 ## 0.26.1-beta
 
 * Updated minimal project demo to work with the current Salal version
