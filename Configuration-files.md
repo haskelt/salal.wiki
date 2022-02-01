@@ -43,3 +43,25 @@ Only the system config file is required. These configuration files all have the 
 Default location: `~/.salal/user_config.json`
 
 This is useful when you have particular kinds of configuration that you use for many projects, and want to avoid putting the same information in every project config file. 
+
+## Theme configuration
+
+Default location: `<theme_dir>/config/theme_config.json`
+
+Themes are useful when you have templates, code, CSS, etc. that you use for multiple related projects. You can learn more on the Themes page. You can tell Salal you want to use a theme by providing the path to the theme directory, like this:
+```
+{
+    "parameters": {
+        "paths": {
+            "theme_root": "~/salal_themes/app_theme"
+        }
+    }
+}
+```
+It is typical to specify a theme in the project config file. Note that in this case the theme configuration will still get applied before the project configuration.
+
+## Project configuration
+
+Default location: `<project_dir>/config/project_config.json`
+
+The project config file is useful for any globals or parameters that are specific to a particular project.
