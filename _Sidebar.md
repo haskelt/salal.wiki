@@ -11,6 +11,7 @@
 * Getting more out of Salal
     * [[Resources]]
     * [[Non HTML content]]
+    * [[Parent variables]]
     * [[Global variables]]
     * [[Build profiles]]
     * [[Modules]]
